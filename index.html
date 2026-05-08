@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titan Fitness | Premium Gym Accessories</title>
+    <style>
+        :root {
+            --primary-color: #ff4757;
+            --accent-color: #2ed573;
+            --secondary-color: #2c3e50;
+            --dark-color: #0f0f0f;
+            --light-color: #1e1e1e;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--dark-color);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        header {
+            background: var(--dark-color);
+            color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .search-container {
+            flex: 1;
+            margin: 0 2rem;
+            max-width: 400px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            background: #222;
+            color: white;
+            outline: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #c0392b;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #222;
+            color: white;
+            border: 1px solid #444;
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        /* Products Section */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background-color: #ddd;
+            display: flex;
+            object-fit: cover;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav ul { display: none; } /* Simplified for demo */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">TITAN<span>FITNESS</span></div>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search gear, supplements..." onkeyup="filterProducts()">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#" id="cart-count">Cart (0)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 style="text-shadow: 2px 2px 10px rgba(0,0,0,0.5)">UNLEASH THE BEAST</h1>
+        <p>Pro-grade equipment & supplements for elite performance.</p>
+        <a href="#products" class="btn">Shop Now</a>
+    </section>
+
+    <main class="container" id="products">
+        <h2 class="section-title">Shop Our Collection</h2>
+        
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterCategory('all', this)">All</button>
+            <button class="filter-btn" onclick="filterCategory('Accessories', this)">Accessories</button>
+            <button class="filter-btn" onclick="filterCategory('Equipment', this)">Equipment</button>
+            <button class="filter-btn" onclick="filterCategory('Supplements', this)">Supplements</button>
+        </div>
+        
+        <div class="product-grid" id="product-container">
+            <!-- Products will be injected by JavaScript -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Titan Fitness Accessories. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "Power Lifting Belt", category: "Accessories", price: 49.99, img: "https://images.unsplash.com/photo-1620188467120-5042ed1eb5da?auto=format&fit=crop&w=400&q=80" },
+            { id: 2, name: "Resistance Bands Set", category: "Accessories", price: 24.99, img: "https://images.unsplash.com/photo-1598289431512-b97b0917a63e?auto=format&fit=crop&w=400&q=80" },
+            { id: 3, name: "Iso-Whey Protein", category: "Supplements", price: 59.99, img: "https://images.unsplash.com/photo-1593095191850-2a76a392244a?auto=format&fit=crop&w=400&q=80" },
+            { id: 4, name: "Adjustable Dumbbells", category: "Equipment", price: 299.99, img: "https://images.unsplash.com/photo-1583454155184-870a1f63aebc?auto=format&fit=crop&w=400&q=80" },
+            { id: 5, name: "Pre-Workout Nitro", category: "Supplements", price: 34.99, img: "https://images.unsplash.com/photo-1579722820308-d74e5719d23e?auto=format&fit=crop&w=400&q=80" },
+            { id: 6, name: "Olympic Barbell", category: "Equipment", price: 199.99, img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=400&q=80" }
+        ];
+
+        let cart = [];
+        let currentCategory = 'all';
+
+        function renderProducts(filterList = products) {
+            const container = document.getElementById('product-container');
+            container.innerHTML = filterList.map(product => `
+                <div class="product-card">
+                    <img src="${product.img}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <small style="color: #888">${product.category}</small>
+                        <h3>${product.name}</h3>
+                        <p class="price">$${product.price}</p>
+                        <button class="btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCategory(category, btn) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterProducts();
+        }
+
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p => {
+                const matchesCategory = currentCategory === 'all' || p.category === currentCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchTerm);
+                return matchesCategory && matchesSearch;
+            });
+            renderProducts(filtered);
+        }
+
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            cart.push(item);
+            document.getElementById('cart-count').innerText = `Cart (${cart.length})`;
+            alert(`${item.name} added to your gym bag!`);
+        }
+
+        window.onload = renderProducts;
+    </script>
+</body>
+</html>
